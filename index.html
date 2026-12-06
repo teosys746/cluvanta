@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251a">
+<title>CLUVANTA — Générateur de séances sportives</title>
+<style>
+:root{--dark:#10251a;--green:#16a34a;--lime:#a3e635;--ink:#17231b;--muted:#64746a;--line:#dce8df;--paper:#f6faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}.hero{background:radial-gradient(circle at 85% 20%,#24563a 0,transparent 35%),var(--dark);color:white;padding:28px 0 62px}
+nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--lime)}.navtag{font-size:12px;color:#c5dec9;letter-spacing:1px}
+.pill{display:inline-block;margin-top:55px;padding:6px 12px;border:1px solid #477455;border-radius:30px;color:#d9f99d;font-size:12px;letter-spacing:.7px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;max-width:760px;margin:18px 0}.hero p{color:#d5e5d8;max-width:620px}
+main{padding:34px 0 70px}.layout{display:grid;grid-template-columns:1fr .85fr;gap:22px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px #10251a08}
+h2{font-size:23px;margin:0 0 8px}.hint{color:var(--muted);font-size:14px;margin:0 0 20px}
+label{display:block;font-weight:650;font-size:14px;margin:15px 0 6px}
+input,select,textarea{width:100%;border:1px solid #cbd8ce;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:flex;gap:9px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 10px;border-radius:9px;font-size:13px}.check input{width:auto}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:11px;background:var(--green);color:white;font-weight:750;padding:14px 18px;text-decoration:none;cursor:pointer;width:100%;margin-top:20px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:wait}.secondary{background:#e9f4ec;color:#20532e}
+.note{font-size:12px;color:var(--muted);margin-top:12px}.result{min-height:240px}.empty{padding:30px 12px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.session h3{margin:20px 0 6px;font-size:17px}.session ul{padding-left:20px;margin:7px 0}.session li{margin:6px 0}.status{font-size:12px;font-weight:700;color:#27623a;background:#e8f7eb;padding:6px 9px;border-radius:30px;display:inline-block}
+.exercise{padding:12px 0;border-bottom:1px solid #edf2ee}.exercise:last-child{border:0}.exercise b{display:block}.exercise small{color:var(--muted)}
+.price{margin-top:28px;background:var(--dark);color:white;border-radius:16px;padding:22px}.price strong{font-size:30px;color:var(--lime)}.price p{color:#d5e5d8;margin:5px 0 0;font-size:14px}
+footer{padding:24px 0;background:#eaf2ec;color:#5e6d62;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}.pill{margin-top:36px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav><div class="logo">CLU<span>VANTA</span></div><div class="navtag">SPORT · COACHING · PERFORMANCE</div></nav>
+<div class="pill">VOTRE ASSISTANT DE PRÉPARATION SPORTIVE</div>
+<h1>Des séances adaptées à vos objectifs.</h1>
+<p>Décrivez votre sport, votre niveau et votre matériel. CLUVANTA prépare une proposition de séance structurée, que vous pouvez ajuster avant de l'utiliser.</p>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<section class="card">
+<h2>Créer ma séance</h2><p class="hint">Plus vos informations sont précises, plus la proposition sera pertinente.</p>
+<form id="sessionForm">
+<div class="grid2">
+<div><label for="sport">Sport / discipline</label><input id="sport" name="sport" placeholder="Ex. gymnastique, football, fitness" required></div>
+<div><label for="role">Pour qui ?</label><select id="role" name="role"><option>Sportif individuel</option><option>Coach / entraîneur et son groupe</option></select></div>
+</div>
+<div class="grid2">
+<div><label for="level">Niveau</label><select id="level" name="level"><option>Débutant</option><option selected>Intermédiaire</option><option>Avancé</option><option>Compétition</option></select></div>
+<div><label for="duration">Durée</label><select id="duration" name="duration"><option>20 minutes</option><option>30 minutes</option><option selected>45 minutes</option><option>60 minutes</option><option>90 minutes</option></select></div>
+</div>
+<div class="grid2">
+<div><label for="goal">Objectif principal</label><select id="goal" name="goal"><option>Condition physique générale</option><option>Force</option><option>Endurance</option><option>Mobilité / souplesse</option><option>Technique</option><option>Explosivité / vitesse</option><option>Préparation compétition</option><option>Reprise progressive</option></select></div>
+<div><label for="frequency">Contexte</label><select id="frequency" name="frequency"><option>Séance ponctuelle</option><option>Début de cycle</option><option>Milieu de cycle</option><option>Affûtage / compétition proche</option></select></div>
+</div>
+<label>Matériel disponible</label>
+<div class="checks">
+<label class="check"><input type="checkbox" name="equipment" value="Aucun matériel"> Aucun</label>
+<label class="check"><input type="checkbox" name="equipment" value="Poids du corps"> Poids du corps</label>
+<label class="check"><input type="checkbox" name="equipment" value="Haltères / charges"> Haltères</label>
+<label class="check"><input type="checkbox" name="equipment" value="Élastiques"> Élastiques</label>
+<label class="check"><input type="checkbox" name="equipment" value="Matériel spécifique au sport"> Matériel du sport</label>
+<label class="check"><input type="checkbox" name="equipment" value="Salle équipée"> Salle équipée</label>
+</div>
+<label for="group">Âge et effectif (si groupe)</label><input id="group" name="group" placeholder="Ex. adultes, 12 participants / 10-12 ans, 8 gymnastes">
+<label for="constraints">Contraintes, préférences ou points de vigilance</label><textarea id="constraints" name="constraints" placeholder="Ex. espace réduit, éviter les sauts, débutants, pas de matériel..."></textarea>
+<label for="focus">Compétence ou partie à travailler</label><input id="focus" name="focus" placeholder="Ex. gainage, appuis, dribble, cardio, réception...">
+<button class="btn" id="generate" type="submit">Générer ma séance</button>
+<p class="note">La séance générée est une proposition à vérifier et adapter. Elle ne remplace pas l'avis d'un professionnel de santé ni l'encadrement qualifié.</p>
+</form>
+</section>
+<aside>
+<section class="card result" id="result" aria-live="polite">
+<div class="empty"><strong>Votre séance apparaîtra ici</strong>Complétez le formulaire puis cliquez sur « Générer ma séance ».</div>
+</section>
+<div class="price"><div>Kit de départ CLUVANTA</div><strong>49 €</strong><p>Une base de travail personnalisée pour préparer vos séances plus rapidement. Le paiement en ligne sera activé dès l'ajout de votre lien PayPal.</p></div>
+
+<section class="card" style="margin-top:16px;text-align:center">
+  <h2>Commander le kit — 49 €</h2>
+  <p class="hint">Scannez ce QR code avec votre téléphone ou ouvrez PayPal directement.</p>
+  <img src="paypal-qr.webp" alt="QR code PayPal CLUVANTA" style="display:block;width:min(260px,100%);height:auto;margin:14px auto;border-radius:12px">
+  <a class="btn" href="https://www.paypal.com/qrcodes/managed/400cbd8e-60f2-401d-8cc9-06f399f5ad27?utm_source=consweb_more" target="_blank" rel="noopener noreferrer">Ouvrir PayPal pour payer</a>
+  <p class="note">Vérifiez que le montant affiché est bien de 49 € avant de confirmer le paiement. La commande sera validée après vérification du paiement.</p>
+</section>
+</aside>
+</div>
+</main>
+<footer><div class="wrap">CLUVANTA — outil d'aide à la préparation sportive. Toute séance doit être contrôlée et adaptée par l'utilisateur ou l'encadrant responsable. Nom de travail à vérifier avant exploitation commerciale. Ajoutez vos mentions légales, CGV et politique de confidentialité avant ouverture au public.</div></footer>
+<script>
+const form=document.getElementById('sessionForm'), result=document.getElementById('result'), button=document.getElementById('generate');
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function collect(){
+ const d=Object.fromEntries(new FormData(form).entries());
+ d.equipment=[...form.querySelectorAll('input[name="equipment"]:checked')].map(x=>x.value);
+ return d;
+}
+function render(data, source){
+ const title=escapeHTML(data.title||'Séance personnalisée');
+ const intro=escapeHTML(data.introduction||'Proposition de séance à adapter au groupe et au contexte.');
+ let html=`<span class="status">${source==='ai'?'GÉNÉRÉE AVEC IA':'MODE DÉMO — EXEMPLE'}</span><div class="session"><h2 style="margin-top:14px">${title}</h2><p>${intro}</p>`;
+ for(const part of (data.parts||[])){
+   html+=`<h3>${escapeHTML(part.name)}</h3><p>${escapeHTML(part.duration||'')}</p><ul>`;
+   for(const ex of (part.exercises||[])) html+=`<li><b>${escapeHTML(ex.name)}</b>${escapeHTML(ex.details?' — '+ex.details:'')}<br><small>${escapeHTML(ex.coaching||'')}</small></li>`;
+   html+='</ul>';
+ }
+ if(data.adaptations) html+=`<h3>Adaptations et points de vigilance</h3><p>${escapeHTML(data.adaptations)}</p>`;
+ if(data.cooldown) html+=`<h3>Retour au calme</h3><p>${escapeHTML(data.cooldown)}</p>`;
+ html+='</div><button class="btn secondary" type="button" id="printBtn">Imprimer / enregistrer en PDF</button>';
+ result.innerHTML=html; document.getElementById('printBtn').onclick=()=>window.print();
+}
+function demo(d){
+ const sport=d.sport||'sport', focus=d.focus||d.goal.toLowerCase(), mins=parseInt(d.duration)||45;
+ const warm=Math.max(5,Math.round(mins*.18)), main=Math.max(10,Math.round(mins*.62)), cool=Math.max(4,mins-warm-main);
+ const safe=(d.constraints||'').trim();
+ return {title:`Séance ${sport} — ${focus}`,introduction:`Proposition de ${mins} minutes pour un niveau ${d.level.toLowerCase()}, objectif : ${d.goal.toLowerCase()}. Matériel : ${(d.equipment||[]).join(', ')||'à préciser'}.`,
+ parts:[
+ {name:'1. Échauffement',duration:`${warm} minutes`,exercises:[{name:'Mise en route progressive',details:'3 à 5 minutes à intensité facile',coaching:'Augmenter progressivement l'amplitude et l'intensité.'},{name:'Mobilité dynamique',details:'Mobiliser les articulations utiles à la discipline',coaching:'Mouvements contrôlés, sans douleur.'}]},
+ {name:'2. Corps de séance',duration:`${main} minutes`,exercises:[{name:`Atelier technique — ${sport}`,details:'3 séries de 6 à 10 répétitions ou passages de qualité, récupération 45 à 90 secondes',coaching:`Priorité à la maîtrise du geste et à la qualité d'exécution. Axe : ${focus}.`},{name:'Atelier de renforcement / condition physique',details:'2 à 3 séries de 20 à 40 secondes, récupération adaptée',coaching:'Garder une intensité permettant de conserver une bonne technique.'},{name:'Mise en situation',details:'2 à 4 passages ou séquences de 2 à 4 minutes',coaching:'Adapter la difficulté au niveau et à la fatigue.'}]},
+ {name:'3. Retour au calme',duration:`${cool} minutes`,exercises:[{name:'Respiration et mobilité douce',details:'Respiration calme et mouvements souples',coaching:'Revenir progressivement à un état de repos.'}]}
+ ],adaptations:`${safe||'Aucune contrainte particulière renseignée.'} Vérifier l'espace, le matériel, le niveau réel et l'état de fatigue. Pour un groupe, proposer des variantes plus simples et plus difficiles.`,cooldown:'Hydratation et bilan rapide des sensations.'};
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); const d=collect();
+ button.disabled=true;button.textContent='Préparation de votre séance…';
+ result.innerHTML='<div class="empty"><strong>Génération en cours</strong>CLUVANTA prépare votre séance.</div>';
+ try{
+   const r=await fetch('/.netlify/functions/generate-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+   if(!r.ok) throw new Error('AI_UNAVAILABLE');
+   const data=await r.json(); render(data,'ai');
+ }catch(err){
+   render(demo(d),'demo');
+   const n=document.createElement('p');n.className='note';n.textContent="Le moteur IA n'est pas encore connecté sur cet hébergement. Voici un aperçu de démonstration. Configurez GEMINI_API_KEY pour activer la génération IA réelle.";result.appendChild(n);
+ }finally{button.disabled=false;button.textContent='Générer ma séance';}
+});
+</script>
+</body></html>
